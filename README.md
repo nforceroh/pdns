@@ -14,6 +14,7 @@ FROM ghcr.io/nforceroh/pdns:3.24
 
 - PowerDNS authoritative server (`pdns_server`) with the MySQL backend
   (`pdns-backend-mysql`) and `mariadb-client` for schema provisioning
+- `bind-tools` for DNS query diagnostics and Kubernetes readiness probes
 - `python3` / `py3-pip` for zone-management tooling
 - PowerDNS documentation package
 
@@ -29,6 +30,11 @@ FROM ghcr.io/nforceroh/pdns:3.24
 s6-overlay runs one longrun, dependent on the base's `user` init:
 
 - `powerdns` — `pdns_server` in the foreground
+
+The image healthcheck runs `pdns_control rping` to check that the server
+responds. It does not confirm that zones are loaded or answering queries.
+Kubernetes ignores image healthcheck metadata, so Kubernetes deployments should
+configure their own startup, liveness, and readiness probes.
 
 ## Ports
 

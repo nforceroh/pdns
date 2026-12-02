@@ -19,6 +19,7 @@ ENV \
 ### Install Dependencies
 RUN \
   apk add --no-cache \
+    bind-tools \
     mariadb-client \
     pdns \
     pdns-backend-mysql \
@@ -40,3 +41,6 @@ EXPOSE 53/tcp
 EXPOSE 8081/tcp
 
 ENTRYPOINT ["/init"]
+
+HEALTHCHECK --interval=10s --timeout=5s --start-period=30s --start-interval=1s --retries=3 \
+  CMD ["pdns_control", "rping"]

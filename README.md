@@ -31,10 +31,10 @@ s6-overlay runs one longrun, dependent on the base's `user` init:
 
 - `powerdns` — `pdns_server` in the foreground
 
-The image healthcheck runs `pdns_control rping` to check that the server
-responds. It does not confirm that zones are loaded or answering queries.
-Kubernetes ignores image healthcheck metadata, so Kubernetes deployments should
-configure their own startup, liveness, and readiness probes.
+No in-image `HEALTHCHECK` is defined; health checking is external only.
+Configure orchestrator probes (for example `pdns_control rping`, or a DNS
+query via `dig`) in the deployment. Such a probe only confirms the server
+responds; it does not confirm that zones are loaded or answering queries.
 
 ## Ports
 

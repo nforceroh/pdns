@@ -75,8 +75,8 @@ check "pdns_control binary present" in_image 'command -v pdns_control'
 check "dig binary present" in_image 'command -v dig'
 check "pdns MySQL backend module present" \
 	in_image 'test -f /usr/lib/pdns/pdns/libgmysqlbackend.so'
-check "Docker healthcheck uses pdns_control rping" \
-	bash -c 'docker image inspect -f "{{.Config.Healthcheck.Test}}" "$1" | grep -Eq "pdns_control.*rping"' _ "$IMAGE"
+check "no in-image Docker healthcheck (external probes only)" \
+	bash -c '! docker image inspect -f "{{if .Config.Healthcheck}}present{{end}}" "$1" | grep -q present' _ "$IMAGE"
 check "s6 powerdns service run script present" \
 	in_image 'test -x /etc/s6-overlay/s6-rc.d/powerdns/run'
 check "s6 powerdns service type is longrun" \
